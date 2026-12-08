@@ -127,6 +127,8 @@ public class Keranjang extends javax.swing.JFrame {
         txtTotalBarang = new javax.swing.JTextField();
         NamaPelangganKeranjang = new javax.swing.JTextField();
         BtnHapusKeranjang = new javax.swing.JButton();
+        txtTotalHarga = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -173,6 +175,16 @@ public class Keranjang extends javax.swing.JFrame {
         BtnHapusKeranjang.setText("Hapus");
         BtnHapusKeranjang.addActionListener(this::BtnHapusKeranjangActionPerformed);
 
+        txtTotalHarga.setEditable(false);
+        txtTotalHarga.addActionListener(this::txtTotalHargaActionPerformed);
+        txtTotalHarga.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtTotalHargaKeyTyped(evt);
+            }
+        });
+
+        jLabel6.setText("Total Harga");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -192,14 +204,19 @@ public class Keranjang extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtNamaBarang)
                             .addComponent(txtTotalBarang)
+                            .addComponent(txtTotalHarga)
                             .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(BtnBayarKeranjang)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel6)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                        .addComponent(BtnBayarKeranjang)
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                .addComponent(jLabel4)
+                                                .addComponent(jLabel5))
+                                            .addGap(93, 93, 93)))
                                     .addGroup(layout.createSequentialGroup()
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabel4)
-                                            .addComponent(jLabel5)
-                                            .addComponent(BtnEditKeranjang))
+                                        .addComponent(BtnEditKeranjang)
                                         .addGap(21, 21, 21)
                                         .addComponent(BtnHapusKeranjang)))
                                 .addGap(0, 13, Short.MAX_VALUE)))
@@ -227,6 +244,10 @@ public class Keranjang extends javax.swing.JFrame {
                         .addComponent(jLabel5)
                         .addGap(10, 10, 10)
                         .addComponent(txtTotalBarang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel6)
+                        .addGap(10, 10, 10)
+                        .addComponent(txtTotalHarga, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(BtnEditKeranjang)
@@ -339,6 +360,14 @@ public class Keranjang extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_BtnHapusKeranjangActionPerformed
 
+    private void txtTotalHargaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTotalHargaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtTotalHargaActionPerformed
+
+    private void txtTotalHargaKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTotalHargaKeyTyped
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtTotalHargaKeyTyped
+
     /**
      * @param args the command line arguments
      */
@@ -374,9 +403,11 @@ public class Keranjang extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField txtNamaBarang;
     private javax.swing.JTextField txtTotalBarang;
+    private javax.swing.JTextField txtTotalHarga;
     // End of variables declaration//GEN-END:variables
 }
