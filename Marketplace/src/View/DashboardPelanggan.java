@@ -115,6 +115,7 @@ public class DashboardPelanggan extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         BtnKeranjang = new javax.swing.JButton();
         NamaPelangganDashboardPelanggan = new javax.swing.JTextField();
+        BtnRiwayatPesanan = new javax.swing.JButton();
         jScrollPane61 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         BtntambahKeranjang = new javax.swing.JButton();
@@ -132,6 +133,8 @@ public class DashboardPelanggan extends javax.swing.JFrame {
 
         BtnKeranjang.setText("Keranjang");
 
+        BtnRiwayatPesanan.setText("Riwayat Pesanan");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -140,6 +143,8 @@ public class DashboardPelanggan extends javax.swing.JFrame {
                 .addGap(34, 34, 34)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(BtnRiwayatPesanan)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(BtnKeranjang)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel2)
@@ -158,7 +163,8 @@ public class DashboardPelanggan extends javax.swing.JFrame {
                     .addComponent(BtnLogoutDashboardPelanggan)
                     .addComponent(jLabel2)
                     .addComponent(BtnKeranjang)
-                    .addComponent(NamaPelangganDashboardPelanggan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(NamaPelangganDashboardPelanggan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnRiwayatPesanan))
                 .addContainerGap(24, Short.MAX_VALUE))
         );
 
@@ -299,6 +305,7 @@ public class DashboardPelanggan extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BtnKeranjang;
     private javax.swing.JButton BtnLogoutDashboardPelanggan;
+    private javax.swing.JButton BtnRiwayatPesanan;
     private javax.swing.JButton BtntambahKeranjang;
     private javax.swing.JComboBox<String> CmbKategoriDashboardPelanggan;
     private javax.swing.JTextField NamaPelangganDashboardPelanggan;

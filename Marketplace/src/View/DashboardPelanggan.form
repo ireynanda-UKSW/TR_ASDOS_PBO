@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
   <NonVisualComponents>
     <Component class="javax.swing.JSeparator" name="jSeparator1">
     </Component>
@@ -68,6 +68,8 @@
                   <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
                   <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="32767" attributes="0"/>
+                  <Component id="BtnRiwayatPesanan" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Component id="BtnKeranjang" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="jLabel2" min="-2" max="-2" attributes="0"/>
@@ -89,6 +91,7 @@
                       <Component id="jLabel2" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="BtnKeranjang" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="NamaPelangganDashboardPelanggan" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="BtnRiwayatPesanan" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace pref="24" max="32767" attributes="0"/>
               </Group>
@@ -123,6 +126,11 @@
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="NamaPelangganDashboardPelanggan">
+        </Component>
+        <Component class="javax.swing.JButton" name="BtnRiwayatPesanan">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Riwayat Pesanan"/>
+          </Properties>
         </Component>
       </SubComponents>
     </Container>
