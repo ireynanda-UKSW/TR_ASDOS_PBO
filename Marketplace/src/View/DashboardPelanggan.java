@@ -28,21 +28,850 @@ public class DashboardPelanggan extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        jTabbedPane1 = new javax.swing.JTabbedPane();
+        jPanel3 = new javax.swing.JPanel();
+        jScrollPane49 = new javax.swing.JScrollPane();
+        jTextArea49 = new javax.swing.JTextArea();
+        jScrollPane50 = new javax.swing.JScrollPane();
+        jTextArea50 = new javax.swing.JTextArea();
+        jScrollPane51 = new javax.swing.JScrollPane();
+        jTextArea51 = new javax.swing.JTextArea();
+        jScrollPane52 = new javax.swing.JScrollPane();
+        jTextArea52 = new javax.swing.JTextArea();
+        jScrollPane53 = new javax.swing.JScrollPane();
+        jTextArea53 = new javax.swing.JTextArea();
+        jScrollPane54 = new javax.swing.JScrollPane();
+        jTextArea54 = new javax.swing.JTextArea();
+        jScrollPane55 = new javax.swing.JScrollPane();
+        jTextArea55 = new javax.swing.JTextArea();
+        jScrollPane56 = new javax.swing.JScrollPane();
+        jTextArea56 = new javax.swing.JTextArea();
+        jScrollPane57 = new javax.swing.JScrollPane();
+        jTextArea57 = new javax.swing.JTextArea();
+        jScrollPane58 = new javax.swing.JScrollPane();
+        jTextArea58 = new javax.swing.JTextArea();
+        jScrollPane59 = new javax.swing.JScrollPane();
+        jTextArea59 = new javax.swing.JTextArea();
+        jScrollPane60 = new javax.swing.JScrollPane();
+        jTextArea60 = new javax.swing.JTextArea();
+        jPanel4 = new javax.swing.JPanel();
+        jScrollPane37 = new javax.swing.JScrollPane();
+        jTextArea37 = new javax.swing.JTextArea();
+        jScrollPane38 = new javax.swing.JScrollPane();
+        jTextArea38 = new javax.swing.JTextArea();
+        jScrollPane39 = new javax.swing.JScrollPane();
+        jTextArea39 = new javax.swing.JTextArea();
+        jScrollPane40 = new javax.swing.JScrollPane();
+        jTextArea40 = new javax.swing.JTextArea();
+        jScrollPane41 = new javax.swing.JScrollPane();
+        jTextArea41 = new javax.swing.JTextArea();
+        jScrollPane42 = new javax.swing.JScrollPane();
+        jTextArea42 = new javax.swing.JTextArea();
+        jScrollPane43 = new javax.swing.JScrollPane();
+        jTextArea43 = new javax.swing.JTextArea();
+        jScrollPane44 = new javax.swing.JScrollPane();
+        jTextArea44 = new javax.swing.JTextArea();
+        jScrollPane45 = new javax.swing.JScrollPane();
+        jTextArea45 = new javax.swing.JTextArea();
+        jScrollPane46 = new javax.swing.JScrollPane();
+        jTextArea46 = new javax.swing.JTextArea();
+        jScrollPane47 = new javax.swing.JScrollPane();
+        jTextArea47 = new javax.swing.JTextArea();
+        jScrollPane48 = new javax.swing.JScrollPane();
+        jTextArea48 = new javax.swing.JTextArea();
+        jPanel5 = new javax.swing.JPanel();
+        jScrollPane25 = new javax.swing.JScrollPane();
+        jTextArea25 = new javax.swing.JTextArea();
+        jScrollPane26 = new javax.swing.JScrollPane();
+        jTextArea26 = new javax.swing.JTextArea();
+        jScrollPane27 = new javax.swing.JScrollPane();
+        jTextArea27 = new javax.swing.JTextArea();
+        jScrollPane28 = new javax.swing.JScrollPane();
+        jTextArea28 = new javax.swing.JTextArea();
+        jScrollPane29 = new javax.swing.JScrollPane();
+        jTextArea29 = new javax.swing.JTextArea();
+        jScrollPane30 = new javax.swing.JScrollPane();
+        jTextArea30 = new javax.swing.JTextArea();
+        jScrollPane31 = new javax.swing.JScrollPane();
+        jTextArea31 = new javax.swing.JTextArea();
+        jScrollPane32 = new javax.swing.JScrollPane();
+        jTextArea32 = new javax.swing.JTextArea();
+        jScrollPane33 = new javax.swing.JScrollPane();
+        jTextArea33 = new javax.swing.JTextArea();
+        jScrollPane34 = new javax.swing.JScrollPane();
+        jTextArea34 = new javax.swing.JTextArea();
+        jScrollPane35 = new javax.swing.JScrollPane();
+        jTextArea35 = new javax.swing.JTextArea();
+        jScrollPane36 = new javax.swing.JScrollPane();
+        jTextArea36 = new javax.swing.JTextArea();
+        jPanel6 = new javax.swing.JPanel();
+        jScrollPane13 = new javax.swing.JScrollPane();
+        jTextArea13 = new javax.swing.JTextArea();
+        jScrollPane14 = new javax.swing.JScrollPane();
+        jTextArea14 = new javax.swing.JTextArea();
+        jScrollPane15 = new javax.swing.JScrollPane();
+        jTextArea15 = new javax.swing.JTextArea();
+        jScrollPane16 = new javax.swing.JScrollPane();
+        jTextArea16 = new javax.swing.JTextArea();
+        jScrollPane17 = new javax.swing.JScrollPane();
+        jTextArea17 = new javax.swing.JTextArea();
+        jScrollPane18 = new javax.swing.JScrollPane();
+        jTextArea18 = new javax.swing.JTextArea();
+        jScrollPane19 = new javax.swing.JScrollPane();
+        jTextArea19 = new javax.swing.JTextArea();
+        jScrollPane20 = new javax.swing.JScrollPane();
+        jTextArea20 = new javax.swing.JTextArea();
+        jScrollPane21 = new javax.swing.JScrollPane();
+        jTextArea21 = new javax.swing.JTextArea();
+        jScrollPane22 = new javax.swing.JScrollPane();
+        jTextArea22 = new javax.swing.JTextArea();
+        jScrollPane23 = new javax.swing.JScrollPane();
+        jTextArea23 = new javax.swing.JTextArea();
+        jScrollPane24 = new javax.swing.JScrollPane();
+        jTextArea24 = new javax.swing.JTextArea();
+        jPanel2 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTextArea1 = new javax.swing.JTextArea();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTextArea2 = new javax.swing.JTextArea();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jTextArea3 = new javax.swing.JTextArea();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        jTextArea4 = new javax.swing.JTextArea();
+        jScrollPane5 = new javax.swing.JScrollPane();
+        jTextArea5 = new javax.swing.JTextArea();
+        jScrollPane6 = new javax.swing.JScrollPane();
+        jTextArea6 = new javax.swing.JTextArea();
+        jScrollPane7 = new javax.swing.JScrollPane();
+        jTextArea7 = new javax.swing.JTextArea();
+        jScrollPane8 = new javax.swing.JScrollPane();
+        jTextArea8 = new javax.swing.JTextArea();
+        jScrollPane9 = new javax.swing.JScrollPane();
+        jTextArea9 = new javax.swing.JTextArea();
+        jScrollPane10 = new javax.swing.JScrollPane();
+        jTextArea10 = new javax.swing.JTextArea();
+        jScrollPane11 = new javax.swing.JScrollPane();
+        jTextArea11 = new javax.swing.JTextArea();
+        jScrollPane12 = new javax.swing.JScrollPane();
+        jTextArea12 = new javax.swing.JTextArea();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jPanel1.setBackground(new java.awt.Color(255, 153, 153));
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setText("OmaMarketplace");
+
+        jButton1.setText("Log Out");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
+        jLabel2.setText("Login: Pelanggan");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(34, 34, 34)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButton1)
+                .addGap(22, 22, 22))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jButton1)
+                    .addComponent(jLabel2))
+                .addContainerGap(24, Short.MAX_VALUE))
+        );
+
+        jTextArea49.setBackground(new java.awt.Color(255, 204, 204));
+        jTextArea49.setColumns(20);
+        jTextArea49.setRows(5);
+        jTextArea49.setText("Acer Predator Triton 14 AI OLED Touch\nUltra 9 288V / RTX 5070 / 32GB / 1TB\n\nRp 41.500.000");
+        jScrollPane49.setViewportView(jTextArea49);
+
+        jTextArea50.setBackground(new java.awt.Color(255, 255, 204));
+        jTextArea50.setColumns(20);
+        jTextArea50.setRows(5);
+        jTextArea50.setText("Apple MacBook Air 13 M3\n8-Core CPU / 16GB / 512GB SSD\n\nRp 19.499.000");
+        jScrollPane50.setViewportView(jTextArea50);
+
+        jTextArea51.setBackground(new java.awt.Color(204, 255, 204));
+        jTextArea51.setColumns(20);
+        jTextArea51.setRows(5);
+        jTextArea51.setText("Samsung Galaxy S24 Ultra 5G\nSnapdragon 8 Gen 3 / 12GB / 256GB\n\nRp 18.999.000");
+        jScrollPane51.setViewportView(jTextArea51);
+
+        jTextArea52.setBackground(new java.awt.Color(204, 255, 255));
+        jTextArea52.setColumns(20);
+        jTextArea52.setRows(5);
+        jTextArea52.setText("Sofa Minimalis 3 Dudukan\nRangka Kayu Solid / Kain Linen Abu\n\nRp 4.850.000");
+        jScrollPane52.setViewportView(jTextArea52);
+
+        jTextArea53.setBackground(new java.awt.Color(204, 204, 255));
+        jTextArea53.setColumns(20);
+        jTextArea53.setRows(5);
+        jTextArea53.setText("Meja Kerja Kayu Jati 120cm\nFinishing Natural / Kaki Besi Kokoh\n\nRp 1.750.000");
+        jScrollPane53.setViewportView(jTextArea53);
+
+        jTextArea54.setBackground(new java.awt.Color(255, 153, 153));
+        jTextArea54.setColumns(20);
+        jTextArea54.setRows(5);
+        jTextArea54.setText("Kursi Kantor Ergonomis Mesh\nLumbar Support / Sandaran Kepala\n\nRp 1.450.000");
+        jScrollPane54.setViewportView(jTextArea54);
+
+        jTextArea55.setBackground(new java.awt.Color(153, 153, 255));
+        jTextArea55.setColumns(20);
+        jTextArea55.setRows(5);
+        jTextArea55.setText("Honda Vario 160 ABS\n160cc eSP+ / Smart Key / OTR Jateng\n\nRp 30.450.000");
+        jScrollPane55.setViewportView(jTextArea55);
+
+        jTextArea56.setBackground(new java.awt.Color(153, 255, 204));
+        jTextArea56.setColumns(20);
+        jTextArea56.setRows(5);
+        jTextArea56.setText("Yamaha NMAX Turbo 155\nBlue Core VVA / Y-Connect / ABS\n\nRp 37.750.000");
+        jScrollPane56.setViewportView(jTextArea56);
+
+        jTextArea57.setBackground(new java.awt.Color(255, 153, 255));
+        jTextArea57.setColumns(20);
+        jTextArea57.setRows(5);
+        jTextArea57.setText("Toyota Avanza 1.5 G CVT\n7-Seater / TSS / Transmisi CVT\n\nRp 276.700.000");
+        jScrollPane57.setViewportView(jTextArea57);
+
+        jTextArea58.setBackground(new java.awt.Color(255, 153, 204));
+        jTextArea58.setColumns(20);
+        jTextArea58.setRows(5);
+        jTextArea58.setText("Kopi Arabika Merbabu 500g\nMedium Roast / Whole Bean & Giling\n\nRp 115.000");
+        jScrollPane58.setViewportView(jTextArea58);
+
+        jTextArea59.setBackground(new java.awt.Color(204, 255, 153));
+        jTextArea59.setColumns(20);
+        jTextArea59.setRows(5);
+        jTextArea59.setText("Tas Ransel Eiger 25L\nWater Repellent / Kompartemen Laptop\n\nRp 649.000");
+        jScrollPane59.setViewportView(jTextArea59);
+
+        jTextArea60.setBackground(new java.awt.Color(51, 255, 204));
+        jTextArea60.setColumns(20);
+        jTextArea60.setRows(5);
+        jTextArea60.setText("Jam Tangan Casio G-Shock DW5600\nTahan Air 200m / Shock Resistant\n\nRp 1.399.000");
+        jScrollPane60.setViewportView(jTextArea60);
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(27, 27, 27)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane58, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane55, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane52, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane49, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(jScrollPane50, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane51, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(jScrollPane53, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane54, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(jScrollPane56, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane57, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(jScrollPane59, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane60, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(206, Short.MAX_VALUE))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane51, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane50, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane49, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane52, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane53, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane54, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane55, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane56, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane57, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane58, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane59, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane60, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(36, Short.MAX_VALUE))
+        );
+
+        jTabbedPane1.addTab("Semua Kategori", jPanel3);
+
+        jTextArea37.setBackground(new java.awt.Color(255, 204, 204));
+        jTextArea37.setColumns(20);
+        jTextArea37.setRows(5);
+        jTextArea37.setText("Acer Predator Triton 14 AI OLED Touch\nUltra 9 288V / RTX 5070 / 32GB / 1TB\n\nRp 41.500.000");
+        jScrollPane37.setViewportView(jTextArea37);
+
+        jTextArea38.setBackground(new java.awt.Color(255, 255, 204));
+        jTextArea38.setColumns(20);
+        jTextArea38.setRows(5);
+        jTextArea38.setText("ASUS ROG Zephyrus G14 OLED\nRyzen 9 / RTX 4060 / 16GB / 1TB SSD\n\nRp 27.999.000");
+        jScrollPane38.setViewportView(jTextArea38);
+
+        jTextArea39.setBackground(new java.awt.Color(204, 255, 204));
+        jTextArea39.setColumns(20);
+        jTextArea39.setRows(5);
+        jTextArea39.setText("Apple MacBook Air 13 M3\n8-Core CPU / 16GB / 512GB SSD\n\nRp 19.499.000");
+        jScrollPane39.setViewportView(jTextArea39);
+
+        jTextArea40.setBackground(new java.awt.Color(204, 255, 255));
+        jTextArea40.setColumns(20);
+        jTextArea40.setRows(5);
+        jTextArea40.setText("Samsung Galaxy S24 Ultra 5G\nSnapdragon 8 Gen 3 / 12GB / 256GB\n\nRp 18.999.000");
+        jScrollPane40.setViewportView(jTextArea40);
+
+        jTextArea41.setBackground(new java.awt.Color(204, 204, 255));
+        jTextArea41.setColumns(20);
+        jTextArea41.setRows(5);
+        jTextArea41.setText("iPhone 15 Pro 256GB\nA17 Pro / Titanium / Garansi Resmi\n\nRp 20.999.000");
+        jScrollPane41.setViewportView(jTextArea41);
+
+        jTextArea42.setBackground(new java.awt.Color(255, 153, 153));
+        jTextArea42.setColumns(20);
+        jTextArea42.setRows(5);
+        jTextArea42.setText("Sony WH-1000XM5 Wireless\nActive Noise Cancelling / 30 Jam\n\nRp 4.799.000");
+        jScrollPane42.setViewportView(jTextArea42);
+
+        jTextArea43.setBackground(new java.awt.Color(153, 153, 255));
+        jTextArea43.setColumns(20);
+        jTextArea43.setRows(5);
+        jTextArea43.setText("LG UltraGear 27 Inch QHD\nIPS 180Hz / 1ms / HDR10 Gaming\n\nRp 3.850.000");
+        jScrollPane43.setViewportView(jTextArea43);
+
+        jTextArea44.setBackground(new java.awt.Color(153, 255, 204));
+        jTextArea44.setColumns(20);
+        jTextArea44.setRows(5);
+        jTextArea44.setText("iPad Air 11 Inch M2 Wi-Fi\nLiquid Retina / 128GB / Garansi Resmi\n\nRp 10.499.000");
+        jScrollPane44.setViewportView(jTextArea44);
+
+        jTextArea45.setBackground(new java.awt.Color(255, 153, 255));
+        jTextArea45.setColumns(20);
+        jTextArea45.setRows(5);
+        jTextArea45.setText("Sony Alpha A6400 Kit 16-50mm\nAPS-C 24.2MP / 4K Video Mirrorless\n\nRp 13.750.000");
+        jScrollPane45.setViewportView(jTextArea45);
+
+        jTextArea46.setBackground(new java.awt.Color(255, 153, 204));
+        jTextArea46.setColumns(20);
+        jTextArea46.setRows(5);
+        jTextArea46.setText("Logitech MX Master 3S\nWireless Ergonomic / 8000 DPI Quiet\n\nRp 1.549.000");
+        jScrollPane46.setViewportView(jTextArea46);
+
+        jTextArea47.setBackground(new java.awt.Color(204, 255, 153));
+        jTextArea47.setColumns(20);
+        jTextArea47.setRows(5);
+        jTextArea47.setText("Keychron K2 Pro Mechanical\nWireless QMK/VIA / Hot-Swappable\n\nRp 1.650.000");
+        jScrollPane47.setViewportView(jTextArea47);
+
+        jTextArea48.setBackground(new java.awt.Color(51, 255, 204));
+        jTextArea48.setColumns(20);
+        jTextArea48.setRows(5);
+        jTextArea48.setText("Samsung Smart TV 50 Inch 4K\nCrystal UHD / Tizen OS / HDR\n\nRp 6.299.000");
+        jScrollPane48.setViewportView(jTextArea48);
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(27, 27, 27)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane46, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane43, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane40, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane37, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addComponent(jScrollPane38, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane39, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addComponent(jScrollPane41, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane42, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addComponent(jScrollPane44, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane45, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addComponent(jScrollPane47, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane48, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(206, Short.MAX_VALUE))
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane39, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane38, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane37, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane40, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane41, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane42, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane43, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane44, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane45, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane46, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane47, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane48, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(36, Short.MAX_VALUE))
+        );
+
+        jTabbedPane1.addTab("Elektronik", jPanel4);
+
+        jTextArea25.setBackground(new java.awt.Color(255, 204, 204));
+        jTextArea25.setColumns(20);
+        jTextArea25.setRows(5);
+        jTextArea25.setText("Sofa Minimalis 3 Dudukan\nRangka Kayu Solid / Kain Linen Abu\n\nRp 4.850.000");
+        jScrollPane25.setViewportView(jTextArea25);
+
+        jTextArea26.setBackground(new java.awt.Color(255, 255, 204));
+        jTextArea26.setColumns(20);
+        jTextArea26.setRows(5);
+        jTextArea26.setText("Meja Kerja Kayu Jati 120cm\nFinishing Natural / Kaki Besi Kokoh\n\nRp 1.750.000");
+        jScrollPane26.setViewportView(jTextArea26);
+
+        jTextArea27.setBackground(new java.awt.Color(204, 255, 204));
+        jTextArea27.setColumns(20);
+        jTextArea27.setRows(5);
+        jTextArea27.setText("Kursi Kantor Ergonomis Mesh\nLumbar Support / Sandaran Kepala\n\nRp 1.450.000");
+        jScrollPane27.setViewportView(jTextArea27);
+
+        jTextArea28.setBackground(new java.awt.Color(204, 255, 255));
+        jTextArea28.setColumns(20);
+        jTextArea28.setRows(5);
+        jTextArea28.setText("Lemari Pakaian 3 Pintu\nKayu Olahan Grade A / Cermin Penuh\n\nRp 3.200.000");
+        jScrollPane28.setViewportView(jTextArea28);
+
+        jTextArea29.setBackground(new java.awt.Color(204, 204, 255));
+        jTextArea29.setColumns(20);
+        jTextArea29.setRows(5);
+        jTextArea29.setText("Rak Buku Minimalis 5 Tingkat\nDesain Industrial / Besi & Kayu\n\nRp 890.000");
+        jScrollPane29.setViewportView(jTextArea29);
+
+        jTextArea30.setBackground(new java.awt.Color(255, 153, 153));
+        jTextArea30.setColumns(20);
+        jTextArea30.setRows(5);
+        jTextArea30.setText("Kasur Springbed Queen 160x200\nPlush Top / Pocket Spring 10Y\n\nRp 4.350.000");
+        jScrollPane30.setViewportView(jTextArea30);
+
+        jTextArea31.setBackground(new java.awt.Color(153, 153, 255));
+        jTextArea31.setColumns(20);
+        jTextArea31.setRows(5);
+        jTextArea31.setText("Meja Makan Set 4 Kursi\nKayu Mahoni / Finishing Walnut\n\nRp 3.650.000");
+        jScrollPane31.setViewportView(jTextArea31);
+
+        jTextArea32.setBackground(new java.awt.Color(153, 255, 204));
+        jTextArea32.setColumns(20);
+        jTextArea32.setRows(5);
+        jTextArea32.setText("Nakas Samping Tempat Tidur\n2 Laci / Warna Putih & Oak Minimalis\n\nRp 520.000");
+        jScrollPane32.setViewportView(jTextArea32);
+
+        jTextArea33.setBackground(new java.awt.Color(255, 153, 255));
+        jTextArea33.setColumns(20);
+        jTextArea33.setRows(5);
+        jTextArea33.setText("Rak TV Minimalis 150cm\n2 Laci Penyimpanan / Maks TV 55 Inch\n\nRp 1.290.000");
+        jScrollPane33.setViewportView(jTextArea33);
+
+        jTextArea34.setBackground(new java.awt.Color(255, 153, 204));
+        jTextArea34.setColumns(20);
+        jTextArea34.setRows(5);
+        jTextArea34.setText("Lampu Lantai Standing Nordik\nTiang Hitam Matte / Bohlam Warm E27\n\nRp 425.000");
+        jScrollPane34.setViewportView(jTextArea34);
+
+        jTextArea35.setBackground(new java.awt.Color(204, 255, 153));
+        jTextArea35.setColumns(20);
+        jTextArea35.setRows(5);
+        jTextArea35.setText("Cermin Berdiri Full Body\nBingkai Kayu Oak / 160 x 50 cm\n\nRp 680.000");
+        jScrollPane35.setViewportView(jTextArea35);
+
+        jTextArea36.setBackground(new java.awt.Color(51, 255, 204));
+        jTextArea36.setColumns(20);
+        jTextArea36.setRows(5);
+        jTextArea36.setText("Karpet Ruang Tamu Shaggy\nUkuran 200 x 150 cm / Anti Slip\n\nRp 495.000");
+        jScrollPane36.setViewportView(jTextArea36);
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(27, 27, 27)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane34, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane31, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane28, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane25, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addComponent(jScrollPane26, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane27, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addComponent(jScrollPane29, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane30, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addComponent(jScrollPane32, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane33, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addComponent(jScrollPane35, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane36, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(206, Short.MAX_VALUE))
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane27, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane26, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane25, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane28, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane29, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane30, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane31, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane32, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane33, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane34, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane35, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane36, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(36, Short.MAX_VALUE))
+        );
+
+        jTabbedPane1.addTab("Perabotan", jPanel5);
+
+        jTextArea13.setBackground(new java.awt.Color(255, 204, 204));
+        jTextArea13.setColumns(20);
+        jTextArea13.setRows(5);
+        jTextArea13.setText("Honda Vario 160 ABS\n160cc eSP+ / Smart Key / OTR Jateng\n\nRp 30.450.000");
+        jScrollPane13.setViewportView(jTextArea13);
+
+        jTextArea14.setBackground(new java.awt.Color(255, 255, 204));
+        jTextArea14.setColumns(20);
+        jTextArea14.setRows(5);
+        jTextArea14.setText("Yamaha NMAX Turbo 155\nBlue Core VVA / Y-Connect / ABS\n\nRp 37.750.000");
+        jScrollPane14.setViewportView(jTextArea14);
+
+        jTextArea15.setBackground(new java.awt.Color(204, 255, 204));
+        jTextArea15.setColumns(20);
+        jTextArea15.setRows(5);
+        jTextArea15.setText("Honda Scoopy Prestige\n110cc eSP / Smart Key / Hemat BBM\n\nRp 23.600.000");
+        jScrollPane15.setViewportView(jTextArea15);
+
+        jTextArea16.setBackground(new java.awt.Color(204, 255, 255));
+        jTextArea16.setColumns(20);
+        jTextArea16.setRows(5);
+        jTextArea16.setText("Kawasaki Ninja 250 SL\n250cc DOHC / Full Fairing / Injeksi\n\nRp 44.900.000");
+        jScrollPane16.setViewportView(jTextArea16);
+
+        jTextArea17.setBackground(new java.awt.Color(204, 204, 255));
+        jTextArea17.setColumns(20);
+        jTextArea17.setRows(5);
+        jTextArea17.setText("Vespa Primavera 150 i-get\n150cc / ABS Depan / Desain Klasik\n\nRp 54.100.000");
+        jScrollPane17.setViewportView(jTextArea17);
+
+        jTextArea18.setBackground(new java.awt.Color(255, 153, 153));
+        jTextArea18.setColumns(20);
+        jTextArea18.setRows(5);
+        jTextArea18.setText("Alva Cervo Motor Listrik\nDual Battery / Jarak 125 km / 9.8 kW\n\nRp 42.750.000");
+        jScrollPane18.setViewportView(jTextArea18);
+
+        jTextArea19.setBackground(new java.awt.Color(153, 153, 255));
+        jTextArea19.setColumns(20);
+        jTextArea19.setRows(5);
+        jTextArea19.setText("Toyota Avanza 1.5 G CVT\n7-Seater / TSS / Transmisi CVT\n\nRp 276.700.000");
+        jScrollPane19.setViewportView(jTextArea19);
+
+        jTextArea20.setBackground(new java.awt.Color(153, 255, 204));
+        jTextArea20.setColumns(20);
+        jTextArea20.setRows(5);
+        jTextArea20.setText("Honda Brio RS CVT\n1.2L i-VTEC / Sporty Hatchback\n\nRp 253.100.000");
+        jScrollPane20.setViewportView(jTextArea20);
+
+        jTextArea21.setBackground(new java.awt.Color(255, 153, 255));
+        jTextArea21.setColumns(20);
+        jTextArea21.setRows(5);
+        jTextArea21.setText("Suzuki Jimny 5-Door AT\nAllGrip Pro 4WD / 1.5L K15B\n\nRp 485.000.000");
+        jScrollPane21.setViewportView(jTextArea21);
+
+        jTextArea22.setBackground(new java.awt.Color(255, 153, 204));
+        jTextArea22.setColumns(20);
+        jTextArea22.setRows(5);
+        jTextArea22.setText("Wuling Air EV Long Range\nMobil Listrik / Jarak Tempuh 300 km\n\nRp 275.000.000");
+        jScrollPane22.setViewportView(jTextArea22);
+
+        jTextArea23.setBackground(new java.awt.Color(204, 255, 153));
+        jTextArea23.setColumns(20);
+        jTextArea23.setRows(5);
+        jTextArea23.setText("Polygon Siskiu D7 MTB\nFull Suspension / 11-Speed Deore\n\nRp 15.800.000");
+        jScrollPane23.setViewportView(jTextArea23);
+
+        jTextArea24.setBackground(new java.awt.Color(51, 255, 204));
+        jTextArea24.setColumns(20);
+        jTextArea24.setRows(5);
+        jTextArea24.setText("United Trifold 8S Sepeda Lipat\nFrame Alloy / 8-Speed / Ringkas\n\nRp 6.950.000");
+        jScrollPane24.setViewportView(jTextArea24);
+
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(27, 27, 27)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane22, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane19, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane16, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane13, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addComponent(jScrollPane14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addComponent(jScrollPane17, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane18, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addComponent(jScrollPane20, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane21, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addComponent(jScrollPane23, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane24, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(206, Short.MAX_VALUE))
+        );
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane13, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane16, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane17, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane18, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane19, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane20, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane21, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane22, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane23, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane24, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(36, Short.MAX_VALUE))
+        );
+
+        jTabbedPane1.addTab("Kendaraan", jPanel6);
+
+        jTextArea1.setBackground(new java.awt.Color(255, 204, 204));
+        jTextArea1.setColumns(20);
+        jTextArea1.setRows(5);
+        jTextArea1.setText("Kopi Arabika Merbabu 500g\nMedium Roast / Whole Bean & Giling\n\nRp 115.000");
+        jScrollPane1.setViewportView(jTextArea1);
+
+        jTextArea2.setBackground(new java.awt.Color(255, 255, 204));
+        jTextArea2.setColumns(20);
+        jTextArea2.setRows(5);
+        jTextArea2.setText("Tas Ransel Eiger 25L\nWater Repellent / Kompartemen Laptop\n\nRp 649.000");
+        jScrollPane2.setViewportView(jTextArea2);
+
+        jTextArea3.setBackground(new java.awt.Color(204, 255, 204));
+        jTextArea3.setColumns(20);
+        jTextArea3.setRows(5);
+        jTextArea3.setText("Sepatu Lari Ortuseight Hyperblast\nMidsole Empuk / Upper Mesh Breathable\n\nRp 599.000");
+        jScrollPane3.setViewportView(jTextArea3);
+
+        jTextArea4.setBackground(new java.awt.Color(204, 204, 255));
+        jTextArea4.setColumns(20);
+        jTextArea4.setRows(5);
+        jTextArea4.setText("Jam Tangan Casio G-Shock DW5600\nTahan Air 200m / Shock Resistant\n\nRp 1.399.000");
+        jScrollPane4.setViewportView(jTextArea4);
+
+        jTextArea5.setBackground(new java.awt.Color(204, 255, 255));
+        jTextArea5.setColumns(20);
+        jTextArea5.setRows(5);
+        jTextArea5.setText("Tenda Camping 4 Orang Double Layer\nFrame Fiber / Waterproof PU 3000mm\n\nRp 785.000");
+        jScrollPane5.setViewportView(jTextArea5);
+
+        jTextArea6.setBackground(new java.awt.Color(255, 153, 153));
+        jTextArea6.setColumns(20);
+        jTextArea6.setRows(5);
+        jTextArea6.setText("Raket Badminton Yonex Astrox 77\nGraphite / Berat 4U / Bonus Senar\n\nRp 1.850.000");
+        jScrollPane6.setViewportView(jTextArea6);
+
+        jTextArea7.setBackground(new java.awt.Color(153, 153, 255));
+        jTextArea7.setColumns(20);
+        jTextArea7.setRows(5);
+        jTextArea7.setText("Helm Full Face KYT TT-Course\nSNI & DOT / Flat Visor / Pinlock Ready\n\nRp 1.150.000");
+        jScrollPane7.setViewportView(jTextArea7);
+
+        jTextArea8.setBackground(new java.awt.Color(153, 255, 204));
+        jTextArea8.setColumns(20);
+        jTextArea8.setRows(5);
+        jTextArea8.setText("Tumbler Vacuum Corkcicle 475ml\nStainless Steel / Tahan Dingin 25 Jam\n\nRp 575.000");
+        jScrollPane8.setViewportView(jTextArea8);
+
+        jTextArea9.setBackground(new java.awt.Color(255, 153, 255));
+        jTextArea9.setColumns(20);
+        jTextArea9.setRows(5);
+        jTextArea9.setText("Gitar Akustik Yamaha F310\nTop Spruce / Original / Bonus Softcase\n\nRp 1.690.000");
+        jScrollPane9.setViewportView(jTextArea9);
+
+        jTextArea10.setBackground(new java.awt.Color(255, 153, 204));
+        jTextArea10.setColumns(20);
+        jTextArea10.setRows(5);
+        jTextArea10.setText("Dumbbell Adjustable Set 20kg\nBesi Cor / Stick Sambung Barbell\n\nRp 540.000");
+        jScrollPane10.setViewportView(jTextArea10);
+
+        jTextArea11.setBackground(new java.awt.Color(204, 255, 153));
+        jTextArea11.setColumns(20);
+        jTextArea11.setRows(5);
+        jTextArea11.setText("Jaket Windbreaker Outdoor\nBahan Parasut Ripstop / Anti Angin\n\nRp 329.000");
+        jScrollPane11.setViewportView(jTextArea11);
+
+        jTextArea12.setBackground(new java.awt.Color(51, 255, 204));
+        jTextArea12.setColumns(20);
+        jTextArea12.setRows(5);
+        jTextArea12.setText("Kacamata Hitam Polarized UV400\nFrame TR90 Ringan / Hardcase Included\n\nRp 245.000");
+        jScrollPane12.setViewportView(jTextArea12);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(27, 27, 27)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jScrollPane8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jScrollPane11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(206, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(36, Short.MAX_VALUE))
+        );
+
+        jTabbedPane1.addTab("Lainnya", jPanel2);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jTabbedPane1)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jTabbedPane1)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +899,135 @@ public class DashboardPelanggan extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane10;
+    private javax.swing.JScrollPane jScrollPane11;
+    private javax.swing.JScrollPane jScrollPane12;
+    private javax.swing.JScrollPane jScrollPane13;
+    private javax.swing.JScrollPane jScrollPane14;
+    private javax.swing.JScrollPane jScrollPane15;
+    private javax.swing.JScrollPane jScrollPane16;
+    private javax.swing.JScrollPane jScrollPane17;
+    private javax.swing.JScrollPane jScrollPane18;
+    private javax.swing.JScrollPane jScrollPane19;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane20;
+    private javax.swing.JScrollPane jScrollPane21;
+    private javax.swing.JScrollPane jScrollPane22;
+    private javax.swing.JScrollPane jScrollPane23;
+    private javax.swing.JScrollPane jScrollPane24;
+    private javax.swing.JScrollPane jScrollPane25;
+    private javax.swing.JScrollPane jScrollPane26;
+    private javax.swing.JScrollPane jScrollPane27;
+    private javax.swing.JScrollPane jScrollPane28;
+    private javax.swing.JScrollPane jScrollPane29;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane30;
+    private javax.swing.JScrollPane jScrollPane31;
+    private javax.swing.JScrollPane jScrollPane32;
+    private javax.swing.JScrollPane jScrollPane33;
+    private javax.swing.JScrollPane jScrollPane34;
+    private javax.swing.JScrollPane jScrollPane35;
+    private javax.swing.JScrollPane jScrollPane36;
+    private javax.swing.JScrollPane jScrollPane37;
+    private javax.swing.JScrollPane jScrollPane38;
+    private javax.swing.JScrollPane jScrollPane39;
+    private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JScrollPane jScrollPane40;
+    private javax.swing.JScrollPane jScrollPane41;
+    private javax.swing.JScrollPane jScrollPane42;
+    private javax.swing.JScrollPane jScrollPane43;
+    private javax.swing.JScrollPane jScrollPane44;
+    private javax.swing.JScrollPane jScrollPane45;
+    private javax.swing.JScrollPane jScrollPane46;
+    private javax.swing.JScrollPane jScrollPane47;
+    private javax.swing.JScrollPane jScrollPane48;
+    private javax.swing.JScrollPane jScrollPane49;
+    private javax.swing.JScrollPane jScrollPane5;
+    private javax.swing.JScrollPane jScrollPane50;
+    private javax.swing.JScrollPane jScrollPane51;
+    private javax.swing.JScrollPane jScrollPane52;
+    private javax.swing.JScrollPane jScrollPane53;
+    private javax.swing.JScrollPane jScrollPane54;
+    private javax.swing.JScrollPane jScrollPane55;
+    private javax.swing.JScrollPane jScrollPane56;
+    private javax.swing.JScrollPane jScrollPane57;
+    private javax.swing.JScrollPane jScrollPane58;
+    private javax.swing.JScrollPane jScrollPane59;
+    private javax.swing.JScrollPane jScrollPane6;
+    private javax.swing.JScrollPane jScrollPane60;
+    private javax.swing.JScrollPane jScrollPane7;
+    private javax.swing.JScrollPane jScrollPane8;
+    private javax.swing.JScrollPane jScrollPane9;
+    private javax.swing.JTabbedPane jTabbedPane1;
+    private javax.swing.JTextArea jTextArea1;
+    private javax.swing.JTextArea jTextArea10;
+    private javax.swing.JTextArea jTextArea11;
+    private javax.swing.JTextArea jTextArea12;
+    private javax.swing.JTextArea jTextArea13;
+    private javax.swing.JTextArea jTextArea14;
+    private javax.swing.JTextArea jTextArea15;
+    private javax.swing.JTextArea jTextArea16;
+    private javax.swing.JTextArea jTextArea17;
+    private javax.swing.JTextArea jTextArea18;
+    private javax.swing.JTextArea jTextArea19;
+    private javax.swing.JTextArea jTextArea2;
+    private javax.swing.JTextArea jTextArea20;
+    private javax.swing.JTextArea jTextArea21;
+    private javax.swing.JTextArea jTextArea22;
+    private javax.swing.JTextArea jTextArea23;
+    private javax.swing.JTextArea jTextArea24;
+    private javax.swing.JTextArea jTextArea25;
+    private javax.swing.JTextArea jTextArea26;
+    private javax.swing.JTextArea jTextArea27;
+    private javax.swing.JTextArea jTextArea28;
+    private javax.swing.JTextArea jTextArea29;
+    private javax.swing.JTextArea jTextArea3;
+    private javax.swing.JTextArea jTextArea30;
+    private javax.swing.JTextArea jTextArea31;
+    private javax.swing.JTextArea jTextArea32;
+    private javax.swing.JTextArea jTextArea33;
+    private javax.swing.JTextArea jTextArea34;
+    private javax.swing.JTextArea jTextArea35;
+    private javax.swing.JTextArea jTextArea36;
+    private javax.swing.JTextArea jTextArea37;
+    private javax.swing.JTextArea jTextArea38;
+    private javax.swing.JTextArea jTextArea39;
+    private javax.swing.JTextArea jTextArea4;
+    private javax.swing.JTextArea jTextArea40;
+    private javax.swing.JTextArea jTextArea41;
+    private javax.swing.JTextArea jTextArea42;
+    private javax.swing.JTextArea jTextArea43;
+    private javax.swing.JTextArea jTextArea44;
+    private javax.swing.JTextArea jTextArea45;
+    private javax.swing.JTextArea jTextArea46;
+    private javax.swing.JTextArea jTextArea47;
+    private javax.swing.JTextArea jTextArea48;
+    private javax.swing.JTextArea jTextArea49;
+    private javax.swing.JTextArea jTextArea5;
+    private javax.swing.JTextArea jTextArea50;
+    private javax.swing.JTextArea jTextArea51;
+    private javax.swing.JTextArea jTextArea52;
+    private javax.swing.JTextArea jTextArea53;
+    private javax.swing.JTextArea jTextArea54;
+    private javax.swing.JTextArea jTextArea55;
+    private javax.swing.JTextArea jTextArea56;
+    private javax.swing.JTextArea jTextArea57;
+    private javax.swing.JTextArea jTextArea58;
+    private javax.swing.JTextArea jTextArea59;
+    private javax.swing.JTextArea jTextArea6;
+    private javax.swing.JTextArea jTextArea60;
+    private javax.swing.JTextArea jTextArea7;
+    private javax.swing.JTextArea jTextArea8;
+    private javax.swing.JTextArea jTextArea9;
     // End of variables declaration//GEN-END:variables
 }
