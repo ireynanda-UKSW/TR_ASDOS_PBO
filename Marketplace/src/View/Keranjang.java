@@ -4,6 +4,18 @@
  */
 package View;
 
+import Controller.AuthController;
+import Controller.KeranjangController;
+import Controller.TransaksiController;
+import Model.Pelanggan;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author pc
@@ -12,11 +24,85 @@ public class Keranjang extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Keranjang.class.getName());
 
+    private final KeranjangController keranjangController = new KeranjangController();
+    private final TransaksiController transaksiController = new TransaksiController();
+
+    private Pelanggan currentPelanggan;
+    private List<Model.Keranjang> displayedItems = new ArrayList<>();
+    private Model.Keranjang selectedItem;
+
     /**
      * Creates new form Keranjang
      */
     public Keranjang() {
+        this(AuthController.getCurrentPelanggan());
+    }
+
+    public Keranjang(Pelanggan pelanggan) {
+        this.currentPelanggan = pelanggan;
         initComponents();
+        initLogic();
+    }
+
+    private void initLogic() {
+        setTitle("Keranjang Belanja - Marketplace");
+        setLocationRelativeTo(null);
+
+        NamaPelangganKeranjang.setEditable(false);
+        NamaPelangganKeranjang.setText(currentPelanggan != null ? currentPelanggan.getNama() : "Pelanggan");
+
+        jTable1.setModel(new DefaultTableModel(new Object[][]{}, new String[]{"Nama", "Total", "Harga", "Deskripsi"}) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
+
+        BtnKembali.addActionListener(evt -> {
+            new DashboardPelanggan(currentPelanggan).setVisible(true);
+            dispose();
+        });
+
+        jTable1.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int row = jTable1.getSelectedRow();
+                if (row >= 0 && row < displayedItems.size()) {
+                    selectedItem = displayedItems.get(row);
+                    txtNamaBarang.setText(selectedItem.getNamaBarang());
+                    txtTotalBarang.setText(String.valueOf(selectedItem.getJumlah()));
+                }
+            }
+        });
+
+        loadDataKeranjang();
+    }
+
+    private void loadDataKeranjang() {
+        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        model.setRowCount(0);
+        displayedItems = new ArrayList<>();
+        selectedItem = null;
+        txtNamaBarang.setText("");
+        txtTotalBarang.setText("");
+
+        if (currentPelanggan == null) {
+            return;
+        }
+
+        displayedItems = keranjangController.getKeranjangByPelanggan(currentPelanggan.getIdPelanggan());
+        for (Model.Keranjang item : displayedItems) {
+            model.addRow(new Object[]{
+                item.getNamaBarang(),
+                item.getJumlah(),
+                formatRupiah(item.getSubtotal()),
+                item.getDeskripsiBarang()
+            });
+        }
+    }
+
+    private String formatRupiah(int amount) {
+        return "Rp " + String.format("%,d", amount).replace(',', '.');
     }
 
     /**
@@ -154,27 +240,103 @@ public class Keranjang extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnBayarKeranjangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBayarKeranjangActionPerformed
-        // TODO add your handling code here:
+        if (currentPelanggan == null) {
+            JOptionPane.showMessageDialog(this, "Silakan login sebagai pelanggan terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (displayedItems.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Keranjang belanja masih kosong.", "Info", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        int totalBayar = keranjangController.hitungTotalHargaKeranjang(currentPelanggan.getIdPelanggan());
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Jumlah item: " + displayedItems.size()
+                + "\nTotal pembayaran: " + formatRupiah(totalBayar)
+                + "\n\nLanjutkan pembayaran?",
+                "Konfirmasi Pembayaran",
+                JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        if (transaksiController.checkout(currentPelanggan.getIdPelanggan())) {
+            JOptionPane.showMessageDialog(this,
+                    "Pembayaran berhasil!\nTotal dibayar: " + formatRupiah(totalBayar),
+                    "Pembayaran Sukses",
+                    JOptionPane.INFORMATION_MESSAGE);
+            loadDataKeranjang();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    transaksiController.getLastError(),
+                    "Pembayaran Gagal",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_BtnBayarKeranjangActionPerformed
 
     private void BtnEditKeranjangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditKeranjangActionPerformed
-        // TODO add your handling code here:
+        if (selectedItem == null) {
+            JOptionPane.showMessageDialog(this, "Pilih item dari tabel keranjang terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String totalStr = txtTotalBarang.getText().trim();
+        if (totalStr.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Masukkan jumlah barang yang diinginkan.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int jumlahBaru;
+        try {
+            jumlahBaru = Integer.parseInt(totalStr);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Total barang harus berupa angka bulat.", "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (keranjangController.updateJumlah(selectedItem.getIdKeranjang(), jumlahBaru)) {
+            JOptionPane.showMessageDialog(this, "Jumlah item keranjang berhasil diperbarui.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            loadDataKeranjang();
+        } else {
+            JOptionPane.showMessageDialog(this, keranjangController.getLastError(), "Gagal", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_BtnEditKeranjangActionPerformed
 
     private void txtNamaBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNamaBarangActionPerformed
-        // TODO add your handling code here:
+        // read-only field
     }//GEN-LAST:event_txtNamaBarangActionPerformed
 
     private void txtTotalBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTotalBarangActionPerformed
-        // TODO add your handling code here:
+        BtnEditKeranjangActionPerformed(evt);
     }//GEN-LAST:event_txtTotalBarangActionPerformed
 
     private void txtTotalBarangKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTotalBarangKeyTyped
-        // TODO add your handling code here:
+        char c = evt.getKeyChar();
+        if (!Character.isDigit(c) && c != KeyEvent.VK_BACK_SPACE && c != KeyEvent.VK_DELETE) {
+            evt.consume();
+        }
     }//GEN-LAST:event_txtTotalBarangKeyTyped
 
     private void BtnHapusKeranjangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusKeranjangActionPerformed
-        // TODO add your handling code here:
+        if (selectedItem == null) {
+            JOptionPane.showMessageDialog(this, "Pilih item dari tabel keranjang terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Yakin ingin menghapus '" + selectedItem.getNamaBarang() + "' dari keranjang?",
+                "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        if (keranjangController.hapusItemKeranjang(selectedItem.getIdKeranjang())) {
+            JOptionPane.showMessageDialog(this, "Item berhasil dihapus dari keranjang.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            loadDataKeranjang();
+        } else {
+            JOptionPane.showMessageDialog(this, keranjangController.getLastError(), "Gagal", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_BtnHapusKeranjangActionPerformed
 
     /**

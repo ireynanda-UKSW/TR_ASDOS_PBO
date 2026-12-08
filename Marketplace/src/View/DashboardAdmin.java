@@ -4,6 +4,25 @@
  */
 package View;
 
+import Controller.AdminController;
+import Controller.AuthController;
+import Controller.BarangController;
+import Controller.PelangganController;
+import Controller.TransaksiController;
+import Model.Admin;
+import Model.Barang;
+import Model.DetailPembelian;
+import Model.Pelanggan;
+import Model.User;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author pc
@@ -12,11 +31,500 @@ public class DashboardAdmin extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DashboardAdmin.class.getName());
 
+    private final BarangController barangController = new BarangController();
+    private final TransaksiController transaksiController = new TransaksiController();
+    private final AdminController adminController = new AdminController();
+    private final PelangganController pelangganController = new PelangganController();
+
+    private Admin currentAdmin;
+    private List<Barang> displayedBarang = new ArrayList<>();
+    private List<DetailPembelian> displayedPesanan = new ArrayList<>();
+    private List<User> displayedUsers = new ArrayList<>();
+    private Integer selectedBarangId;
+    private User selectedAccount;
+
     /**
      * Creates new form DashboardAdmin
      */
     public DashboardAdmin() {
+        this(AuthController.getCurrentAdmin());
+    }
+
+    public DashboardAdmin(Admin admin) {
+        this.currentAdmin = admin;
         initComponents();
+        initLogic();
+    }
+
+    private void initLogic() {
+        setTitle("Dashboard Admin - Marketplace");
+        setLocationRelativeTo(null);
+
+        NamaUserDashboardAdmin.setEditable(false);
+        NamaUserDashboardAdmin.setText(currentAdmin != null ? currentAdmin.getNama() : "Admin");
+        txtIdBarang.setEditable(true);
+        txtIdAkun.setEditable(false);
+
+        setupTableModels();
+        setupEvents();
+
+        loadDataBarang("");
+        loadDataPesanan("");
+        loadDataAkun("");
+    }
+
+    private void setupTableModels() {
+        TableBarang.setModel(createReadOnlyModel(new String[]{"Kode", "Nama", "Harga", "Stok", "Deskripsi"}));
+        TablePesanan.setModel(createReadOnlyModel(new String[]{"Pelanggan", "Nama Barang", "Total", "Status"}));
+        TableData.setModel(createReadOnlyModel(new String[]{"ID", "Username", "Password"}));
+    }
+
+    private DefaultTableModel createReadOnlyModel(String[] columns) {
+        return new DefaultTableModel(new Object[][]{}, columns) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+    }
+
+    private void setupEvents() {
+        // Logout
+        BtnLogout.addActionListener(evt -> prosesLogout());
+
+        // Tab Barang
+        BtnTambah.addActionListener(evt -> tambahBarang());
+        BtnEdit.addActionListener(evt -> editBarang());
+        BtnHapus.addActionListener(evt -> hapusBarang());
+        BtnReset.addActionListener(evt -> resetFormBarang());
+        BtnRefresh.addActionListener(evt -> {
+            txtCari.setText("");
+            loadDataBarang("");
+            resetFormBarang();
+        });
+        addSearchListener(txtCari, () -> loadDataBarang(txtCari.getText()));
+        TableBarang.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int row = TableBarang.getSelectedRow();
+                if (row >= 0 && row < displayedBarang.size()) {
+                    Barang b = displayedBarang.get(row);
+                    selectedBarangId = b.getIdBarang();
+                    txtIdBarang.setText(String.valueOf(b.getIdBarang()));
+                    txtNama.setText(b.getNamaBarang());
+                    txtHarga.setText(String.valueOf(b.getHarga()));
+                    txtStok.setText(String.valueOf(b.getStok()));
+                    txtDeskripsi.setText(b.getDeskripsi() == null ? "" : b.getDeskripsi());
+                }
+            }
+        });
+
+        // Tab Pesanan
+        BtnRefreshPesanan.addActionListener(evt -> {
+            txtCariPesanan.setText("");
+            loadDataPesanan("");
+        });
+        addSearchListener(txtCariPesanan, () -> loadDataPesanan(txtCariPesanan.getText()));
+
+        // Tab Data User
+        BtnTambahAkun.addActionListener(evt -> tambahAkun());
+        BtnEditAkun.addActionListener(evt -> editAkun());
+        BtnHapusAkun.addActionListener(evt -> hapusAkun());
+        BtnResetAkun.addActionListener(evt -> resetFormAkun());
+        BtnRefreshAkun.addActionListener(evt -> {
+            txtCariDataUser.setText("");
+            loadDataAkun("");
+            resetFormAkun();
+        });
+        addSearchListener(txtCariDataUser, () -> loadDataAkun(txtCariDataUser.getText()));
+        TableData.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int row = TableData.getSelectedRow();
+                if (row >= 0 && row < displayedUsers.size()) {
+                    selectedAccount = displayedUsers.get(row);
+                    txtIdAkun.setText(String.valueOf(selectedAccount.getId()));
+                    txtIdAkun1.setText(selectedAccount.getUsername());
+                    txtIdAkun2.setText(selectedAccount.getPassword());
+                    CmbRoleAkun.setSelectedItem(selectedAccount.getRole());
+                }
+            }
+        });
+
+        // Refresh otomatis saat berpindah tab
+        jTabbedPane5.addChangeListener(evt -> {
+            int idx = jTabbedPane5.getSelectedIndex();
+            if (idx == 0) {
+                loadDataBarang(txtCari.getText());
+            } else if (idx == 1) {
+                loadDataPesanan(txtCariPesanan.getText());
+            } else if (idx == 2) {
+                loadDataAkun(txtCariDataUser.getText());
+            }
+        });
+    }
+
+    private void addSearchListener(javax.swing.JTextField field, Runnable onChange) {
+        field.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                onChange.run();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                onChange.run();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                onChange.run();
+            }
+        });
+    }
+
+    private void prosesLogout() {
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Yakin ingin logout?",
+                "Konfirmasi Logout",
+                JOptionPane.YES_NO_OPTION);
+        if (confirm == JOptionPane.YES_OPTION) {
+            AuthController.logout();
+            new LoginFrame().setVisible(true);
+            dispose();
+        }
+    }
+
+    // ==================== TAB BARANG ====================
+    private void loadDataBarang(String keyword) {
+        DefaultTableModel model = (DefaultTableModel) TableBarang.getModel();
+        model.setRowCount(0);
+        displayedBarang = barangController.cariBarang(keyword);
+        for (Barang b : displayedBarang) {
+            model.addRow(new Object[]{
+                b.getIdBarang(),
+                b.getNamaBarang(),
+                formatRupiah(b.getHarga()),
+                b.getStok(),
+                b.getDeskripsi()
+            });
+        }
+        LabelTotalBarang.setText(String.valueOf(displayedBarang.size()));
+    }
+
+    private void tambahBarang() {
+        String kodeStr = txtIdBarang.getText().trim();
+        String nama = txtNama.getText().trim();
+        String hargaStr = txtHarga.getText().trim();
+        String stokStr = txtStok.getText().trim();
+        String deskripsi = txtDeskripsi.getText().trim();
+
+        if (nama.isEmpty() || hargaStr.isEmpty() || stokStr.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Nama, harga, dan stok barang wajib diisi.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int idBarang = 0;
+        if (!kodeStr.isEmpty()) {
+            try {
+                idBarang = Integer.parseInt(kodeStr);
+                if (idBarang <= 0) {
+                    JOptionPane.showMessageDialog(this, "Kode barang harus berupa angka bulat lebih dari 0.", "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Kode barang harus berupa angka bulat (atau kosongkan untuk otomatis).", "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        }
+
+        int harga;
+        int stok;
+        try {
+            harga = Integer.parseInt(hargaStr);
+            stok = Integer.parseInt(stokStr);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Harga dan stok harus berupa angka bulat.", "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        Barang barang = idBarang > 0
+                ? new Barang(idBarang, nama, harga, stok, deskripsi)
+                : new Barang(nama, harga, stok, deskripsi);
+        if (barangController.tambahBarang(barang)) {
+            JOptionPane.showMessageDialog(this, "Barang berhasil ditambahkan (Kode: " + barang.getIdBarang() + ").", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            loadDataBarang(txtCari.getText());
+            resetFormBarang();
+        } else {
+            JOptionPane.showMessageDialog(this, barangController.getLastError(), "Gagal", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void editBarang() {
+        if (txtIdBarang.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Pilih data barang dari tabel atau masukkan kode barang terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int idBarang;
+        int harga;
+        int stok;
+        try {
+            idBarang = Integer.parseInt(txtIdBarang.getText().trim());
+            harga = Integer.parseInt(txtHarga.getText().trim());
+            stok = Integer.parseInt(txtStok.getText().trim());
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Kode, harga, dan stok harus berupa angka bulat.", "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int idTarget = selectedBarangId != null ? selectedBarangId : idBarang;
+        Barang barang = new Barang(idBarang, txtNama.getText().trim(), harga, stok, txtDeskripsi.getText().trim());
+        if (barangController.updateBarang(idTarget, barang)) {
+            JOptionPane.showMessageDialog(this, "Data barang berhasil diperbarui.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            loadDataBarang(txtCari.getText());
+            resetFormBarang();
+        } else {
+            JOptionPane.showMessageDialog(this, barangController.getLastError(), "Gagal", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void hapusBarang() {
+        if (txtIdBarang.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Pilih data barang dari tabel terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int idBarang;
+        try {
+            idBarang = Integer.parseInt(txtIdBarang.getText().trim());
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Kode barang tidak valid.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Yakin ingin menghapus barang '" + txtNama.getText().trim() + "'?",
+                "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        if (barangController.hapusBarang(idBarang)) {
+            JOptionPane.showMessageDialog(this, "Barang berhasil dihapus.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            loadDataBarang(txtCari.getText());
+            resetFormBarang();
+        } else {
+            JOptionPane.showMessageDialog(this, barangController.getLastError(), "Gagal", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void resetFormBarang() {
+        selectedBarangId = null;
+        txtIdBarang.setText("");
+        txtNama.setText("");
+        txtHarga.setText("");
+        txtStok.setText("");
+        txtDeskripsi.setText("");
+        TableBarang.clearSelection();
+    }
+
+    // ==================== TAB PESANAN ====================
+    private void loadDataPesanan(String keyword) {
+        DefaultTableModel model = (DefaultTableModel) TablePesanan.getModel();
+        model.setRowCount(0);
+        displayedPesanan = transaksiController.cariDetailPembelian(keyword);
+        for (DetailPembelian dp : displayedPesanan) {
+            model.addRow(new Object[]{
+                dp.getNamaPelanggan(),
+                dp.getNamaBarang() + " (x" + dp.getJumlah() + ")",
+                formatRupiah(dp.getTotalHarga()),
+                "Selesai"
+            });
+        }
+        LabelTotalPesanan.setText(String.valueOf(displayedPesanan.size()));
+    }
+
+    // ==================== TAB DATA USER ====================
+    private void loadDataAkun(String keyword) {
+        DefaultTableModel model = (DefaultTableModel) TableData.getModel();
+        model.setRowCount(0);
+        displayedUsers = new ArrayList<>();
+
+        List<Admin> admins = adminController.cariAdmin(keyword);
+        List<Pelanggan> pelanggans = pelangganController.cariPelanggan(keyword);
+
+        displayedUsers.addAll(admins);
+        displayedUsers.addAll(pelanggans);
+
+        for (User u : displayedUsers) {
+            model.addRow(new Object[]{
+                u.getId(),
+                u.getUsername(),
+                u.getPassword()
+            });
+        }
+        LabelTotalDataAkun.setText(String.valueOf(displayedUsers.size()));
+    }
+
+    private void tambahAkun() {
+        String username = txtIdAkun1.getText().trim();
+        String password = txtIdAkun2.getText();
+        String role = getSelectedRole();
+
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Username dan password wajib diisi.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (role == null) {
+            JOptionPane.showMessageDialog(this, "Pilih role Admin atau Pelanggan.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (adminController.isUsernameExists(username) || pelangganController.isUsernameExists(username)) {
+            JOptionPane.showMessageDialog(this, "Username '" + username + "' sudah digunakan.", "Duplikasi", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        boolean ok;
+        String error;
+        if ("Admin".equals(role)) {
+            ok = adminController.tambahAdmin(new Admin(username, password, username));
+            error = adminController.getLastError();
+        } else {
+            ok = pelangganController.tambahPelanggan(new Pelanggan(username, password, username));
+            error = pelangganController.getLastError();
+        }
+
+        if (ok) {
+            JOptionPane.showMessageDialog(this, "Akun " + role + " berhasil ditambahkan.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            loadDataAkun(txtCariDataUser.getText());
+            resetFormAkun();
+        } else {
+            JOptionPane.showMessageDialog(this, error, "Gagal", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void editAkun() {
+        if (selectedAccount == null || txtIdAkun.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Pilih akun dari tabel terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String username = txtIdAkun1.getText().trim();
+        String password = txtIdAkun2.getText();
+        String role = getSelectedRole();
+
+        if (username.isEmpty() || password.isEmpty() || role == null) {
+            JOptionPane.showMessageDialog(this, "Username, password, dan role wajib diisi.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (!role.equals(selectedAccount.getRole())) {
+            JOptionPane.showMessageDialog(this,
+                    "Role akun tidak dapat diubah saat edit. Hapus akun lalu buat baru jika ingin mengganti role.",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE);
+            CmbRoleAkun.setSelectedItem(selectedAccount.getRole());
+            return;
+        }
+
+        String nama = selectedAccount.getNama() != null && !selectedAccount.getNama().isBlank()
+                ? selectedAccount.getNama()
+                : username;
+
+        boolean ok;
+        String error;
+        if (selectedAccount instanceof Admin) {
+            if (!username.equals(selectedAccount.getUsername()) && pelangganController.isUsernameExists(username)) {
+                JOptionPane.showMessageDialog(this, "Username sudah digunakan di akun Pelanggan.", "Duplikasi", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            ok = adminController.updateAdmin(new Admin(selectedAccount.getId(), username, password, nama));
+            error = adminController.getLastError();
+        } else {
+            if (!username.equals(selectedAccount.getUsername()) && adminController.isUsernameExists(username)) {
+                JOptionPane.showMessageDialog(this, "Username sudah digunakan di akun Admin.", "Duplikasi", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            ok = pelangganController.updatePelanggan(new Pelanggan(selectedAccount.getId(), username, password, nama));
+            error = pelangganController.getLastError();
+        }
+
+        if (ok) {
+            JOptionPane.showMessageDialog(this, "Data akun berhasil diperbarui.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            loadDataAkun(txtCariDataUser.getText());
+            resetFormAkun();
+        } else {
+            JOptionPane.showMessageDialog(this, error, "Gagal", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void hapusAkun() {
+        if (selectedAccount == null || txtIdAkun.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Pilih akun dari tabel terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (currentAdmin != null && selectedAccount instanceof Admin
+                && selectedAccount.getId() == currentAdmin.getIdAdmin()) {
+            JOptionPane.showMessageDialog(this, "Tidak dapat menghapus akun admin yang sedang login.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Yakin ingin menghapus akun " + selectedAccount.getRole() + " '" + selectedAccount.getUsername() + "'?",
+                "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        boolean ok;
+        String error;
+        if (selectedAccount instanceof Admin) {
+            ok = adminController.hapusAdmin(selectedAccount.getId());
+            error = adminController.getLastError();
+        } else {
+            ok = pelangganController.hapusPelanggan(selectedAccount.getId());
+            error = pelangganController.getLastError();
+        }
+
+        if (ok) {
+            JOptionPane.showMessageDialog(this, "Akun berhasil dihapus.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            loadDataAkun(txtCariDataUser.getText());
+            resetFormAkun();
+        } else {
+            JOptionPane.showMessageDialog(this, error, "Gagal", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void resetFormAkun() {
+        selectedAccount = null;
+        txtIdAkun.setText("");
+        txtIdAkun1.setText("");
+        txtIdAkun2.setText("");
+        CmbRoleAkun.setSelectedIndex(0);
+        TableData.clearSelection();
+    }
+
+    private String getSelectedRole() {
+        Object selected = CmbRoleAkun.getSelectedItem();
+        if (selected == null) {
+            return null;
+        }
+        String role = selected.toString().trim();
+        if ("Admin".equalsIgnoreCase(role)) {
+            return "Admin";
+        }
+        if ("Pelanggan".equalsIgnoreCase(role)) {
+            return "Pelanggan";
+        }
+        return null;
+    }
+
+    private String formatRupiah(int amount) {
+        return "Rp " + String.format("%,d", amount).replace(',', '.');
     }
 
     /**
@@ -35,7 +543,7 @@ public class DashboardAdmin extends javax.swing.JFrame {
         BtnLogout = new javax.swing.JButton();
         jTabbedPane5 = new javax.swing.JTabbedPane();
         jPanel1 = new javax.swing.JPanel();
-        txtKode = new javax.swing.JTextField();
+        txtIdBarang = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         txtNama = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
@@ -101,9 +609,9 @@ public class DashboardAdmin extends javax.swing.JFrame {
 
         BtnLogout.setText("Log out");
 
-        txtKode.addActionListener(this::txtKodeActionPerformed);
+        txtIdBarang.addActionListener(this::txtIdBarangActionPerformed);
 
-        jLabel3.setText("Kode Barang");
+        jLabel3.setText("Id Barang");
 
         txtNama.addActionListener(this::txtNamaActionPerformed);
 
@@ -143,7 +651,7 @@ public class DashboardAdmin extends javax.swing.JFrame {
                 {null, null, null, null, null}
             },
             new String [] {
-                "Kode", "Nama", "Harga", "Stok", "Deskripsi"
+                "Id", "Nama", "Harga", "Stok", "Deskripsi"
             }
         ));
         jScrollPane1.setViewportView(TableBarang);
@@ -162,7 +670,7 @@ public class DashboardAdmin extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(txtStok, javax.swing.GroupLayout.DEFAULT_SIZE, 207, Short.MAX_VALUE)
+                        .addComponent(txtStok)
                         .addGap(76, 76, 76))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -174,7 +682,7 @@ public class DashboardAdmin extends javax.swing.JFrame {
                                 .addComponent(BtnHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
                                 .addComponent(BtnReset, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(txtKode, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtIdBarang, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(BtnTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
@@ -201,7 +709,7 @@ public class DashboardAdmin extends javax.swing.JFrame {
                                 .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(BtnRefresh))
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 495, Short.MAX_VALUE))
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 504, Short.MAX_VALUE))
                         .addGap(21, 21, 21))))
         );
         jPanel1Layout.setVerticalGroup(
@@ -220,7 +728,7 @@ public class DashboardAdmin extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(txtKode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtIdBarang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel4)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -488,9 +996,9 @@ public class DashboardAdmin extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txtKodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKodeActionPerformed
+    private void txtIdBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtIdBarangActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtKodeActionPerformed
+    }//GEN-LAST:event_txtIdBarangActionPerformed
 
     private void txtNamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNamaActionPerformed
         // TODO add your handling code here:
@@ -505,15 +1013,15 @@ public class DashboardAdmin extends javax.swing.JFrame {
     }//GEN-LAST:event_txtStokActionPerformed
 
     private void txtCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCariActionPerformed
-        // TODO add your handling code here:
+        loadDataBarang(txtCari.getText());
     }//GEN-LAST:event_txtCariActionPerformed
 
     private void txtCari1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCari1ActionPerformed
-        // TODO add your handling code here:
+        // unused component
     }//GEN-LAST:event_txtCari1ActionPerformed
 
     private void txtCariPesananActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCariPesananActionPerformed
-        // TODO add your handling code here:
+        loadDataPesanan(txtCariPesanan.getText());
     }//GEN-LAST:event_txtCariPesananActionPerformed
 
     private void txtIdAkunActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtIdAkunActionPerformed
@@ -614,7 +1122,7 @@ public class DashboardAdmin extends javax.swing.JFrame {
     private javax.swing.JTextField txtIdAkun;
     private javax.swing.JTextField txtIdAkun1;
     private javax.swing.JTextField txtIdAkun2;
-    private javax.swing.JTextField txtKode;
+    private javax.swing.JTextField txtIdBarang;
     private javax.swing.JTextField txtNama;
     private javax.swing.JTextField txtStok;
     // End of variables declaration//GEN-END:variables

@@ -4,6 +4,16 @@
  */
 package View;
 
+import Controller.AuthController;
+import Model.Admin;
+import Model.Pelanggan;
+import Model.User;
+import javax.swing.JOptionPane;
+import javax.swing.text.AbstractDocument;
+import javax.swing.text.AttributeSet;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.DocumentFilter;
+
 /**
  *
  * @author pc
@@ -11,12 +21,122 @@ package View;
 public class LoginFrame extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginFrame.class.getName());
+    private final AuthController authController = new AuthController();
+    private final StringBuilder realPassword = new StringBuilder();
+    private boolean updatingPasswordDisplay = false;
 
     /**
      * Creates new form Login
      */
     public LoginFrame() {
         initComponents();
+        initLogic();
+    }
+
+    private void initLogic() {
+        setTitle("Login - Marketplace");
+        setLocationRelativeTo(null);
+        setupPasswordMasking();
+        BtnLogin.addActionListener(evt -> prosesLogin());
+    }
+
+    private void setupPasswordMasking() {
+        ((AbstractDocument) txtPassword.getDocument()).setDocumentFilter(new DocumentFilter() {
+            @Override
+            public void insertString(FilterBypass fb, int offset, String string, AttributeSet attr)
+                    throws BadLocationException {
+                if (updatingPasswordDisplay) {
+                    super.insertString(fb, offset, string, attr);
+                    return;
+                }
+                String text = string == null ? "" : string;
+                int safeOffset = Math.min(offset, realPassword.length());
+                realPassword.insert(safeOffset, text);
+                String displayed = ChkTampilPassword.isSelected() ? text : maskString(text.length());
+                super.insertString(fb, offset, displayed, attr);
+            }
+
+            @Override
+            public void replace(FilterBypass fb, int offset, int length, String text, AttributeSet attrs)
+                    throws BadLocationException {
+                if (updatingPasswordDisplay) {
+                    super.replace(fb, offset, length, text, attrs);
+                    return;
+                }
+                String replacement = text == null ? "" : text;
+                int start = Math.min(offset, realPassword.length());
+                int end = Math.min(offset + length, realPassword.length());
+                realPassword.replace(start, end, replacement);
+                String displayed = ChkTampilPassword.isSelected() ? replacement : maskString(replacement.length());
+                super.replace(fb, offset, length, displayed, attrs);
+            }
+
+            @Override
+            public void remove(FilterBypass fb, int offset, int length) throws BadLocationException {
+                if (updatingPasswordDisplay) {
+                    super.remove(fb, offset, length);
+                    return;
+                }
+                int start = Math.min(offset, realPassword.length());
+                int end = Math.min(offset + length, realPassword.length());
+                if (start < end) {
+                    realPassword.delete(start, end);
+                }
+                super.remove(fb, offset, length);
+            }
+        });
+    }
+
+    private String maskString(int length) {
+        return "*".repeat(Math.max(0, length));
+    }
+
+    private void refreshPasswordDisplay() {
+        updatingPasswordDisplay = true;
+        try {
+            txtPassword.setText(ChkTampilPassword.isSelected()
+                    ? realPassword.toString()
+                    : maskString(realPassword.length()));
+        } finally {
+            updatingPasswordDisplay = false;
+        }
+    }
+
+    private void prosesLogin() {
+        String username = txtUsername.getText().trim();
+        String password = realPassword.toString();
+
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Username dan password tidak boleh kosong.",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        User user = authController.login(username, password);
+        if (user instanceof Admin) {
+            Admin admin = (Admin) user;
+            JOptionPane.showMessageDialog(this,
+                    "Login berhasil! Selamat datang, " + admin.getNama() + ".",
+                    "Login Berhasil",
+                    JOptionPane.INFORMATION_MESSAGE);
+            new DashboardAdmin(admin).setVisible(true);
+            dispose();
+        } else if (user instanceof Pelanggan) {
+            Pelanggan pelanggan = (Pelanggan) user;
+            JOptionPane.showMessageDialog(this,
+                    "Login berhasil! Selamat datang, " + pelanggan.getNama() + ".",
+                    "Login Berhasil",
+                    JOptionPane.INFORMATION_MESSAGE);
+            new DashboardPelanggan(pelanggan).setVisible(true);
+            dispose();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    authController.getLastError(),
+                    "Login Gagal",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     /**
@@ -110,19 +230,23 @@ public class LoginFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtUsernameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsernameActionPerformed
-        // TODO add your handling code here:
+        txtPassword.requestFocusInWindow();
     }//GEN-LAST:event_txtUsernameActionPerformed
 
     private void txtPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPasswordActionPerformed
-        // TODO add your handling code here:
+        prosesLogin();
     }//GEN-LAST:event_txtPasswordActionPerformed
 
     private void ChkTampilPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkTampilPasswordActionPerformed
-        // TODO add your handling code here:
+        refreshPasswordDisplay();
     }//GEN-LAST:event_ChkTampilPasswordActionPerformed
 
     private void BtnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnResetActionPerformed
-        // TODO add your handling code here:
+        txtUsername.setText("");
+        realPassword.setLength(0);
+        ChkTampilPassword.setSelected(false);
+        refreshPasswordDisplay();
+        txtUsername.requestFocusInWindow();
     }//GEN-LAST:event_BtnResetActionPerformed
 
     /**
