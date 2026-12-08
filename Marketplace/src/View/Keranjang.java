@@ -14,6 +14,8 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -30,6 +32,7 @@ public class Keranjang extends javax.swing.JFrame {
     private Pelanggan currentPelanggan;
     private List<Model.Keranjang> displayedItems = new ArrayList<>();
     private Model.Keranjang selectedItem;
+    private int currentGrandTotal = 0;
 
     /**
      * Creates new form Keranjang
@@ -71,7 +74,25 @@ public class Keranjang extends javax.swing.JFrame {
                     selectedItem = displayedItems.get(row);
                     txtNamaBarang.setText(selectedItem.getNamaBarang());
                     txtTotalBarang.setText(String.valueOf(selectedItem.getJumlah()));
+                    updatePreviewTotalHarga();
                 }
+            }
+        });
+
+        txtTotalBarang.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                updatePreviewTotalHarga();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                updatePreviewTotalHarga();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                updatePreviewTotalHarga();
             }
         });
 
@@ -87,6 +108,8 @@ public class Keranjang extends javax.swing.JFrame {
         txtTotalBarang.setText("");
 
         if (currentPelanggan == null) {
+            currentGrandTotal = 0;
+            txtTotalHarga.setText(formatRupiah(0));
             return;
         }
 
@@ -98,6 +121,38 @@ public class Keranjang extends javax.swing.JFrame {
                 formatRupiah(item.getSubtotal()),
                 item.getDeskripsiBarang()
             });
+        }
+        updateTotalHarga();
+    }
+
+    private void updateTotalHarga() {
+        currentGrandTotal = currentPelanggan != null
+                ? keranjangController.hitungTotalHargaKeranjang(currentPelanggan.getIdPelanggan())
+                : 0;
+        txtTotalHarga.setText(formatRupiah(currentGrandTotal));
+    }
+
+    private void updatePreviewTotalHarga() {
+        if (selectedItem == null) {
+            txtTotalHarga.setText(formatRupiah(currentGrandTotal));
+            return;
+        }
+        String text = txtTotalBarang.getText().trim();
+        if (text.isEmpty()) {
+            txtTotalHarga.setText(formatRupiah(currentGrandTotal));
+            return;
+        }
+        try {
+            int jumlahBaru = Integer.parseInt(text);
+            if (jumlahBaru > 0) {
+                int previewTotal = currentGrandTotal - selectedItem.getSubtotal()
+                        + (selectedItem.getHargaBarang() * jumlahBaru);
+                txtTotalHarga.setText(formatRupiah(previewTotal));
+            } else {
+                txtTotalHarga.setText(formatRupiah(currentGrandTotal));
+            }
+        } catch (NumberFormatException ex) {
+            txtTotalHarga.setText(formatRupiah(currentGrandTotal));
         }
     }
 
