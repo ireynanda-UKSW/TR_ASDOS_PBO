@@ -8,6 +8,20 @@
 -- Versi PHP: 8.1.10
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+
+-- Buat database jika belum ada, lalu pilih database tersebut
+CREATE DATABASE IF NOT EXISTS `db_marketplace` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE `db_marketplace`;
+
+-- Hapus tabel lama (tabel anak dulu, baru tabel induk) agar import tidak error
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS `detail_pembelian`;
+DROP TABLE IF EXISTS `keranjang`;
+DROP TABLE IF EXISTS `barang`;
+DROP TABLE IF EXISTS `pelanggan`;
+DROP TABLE IF EXISTS `admin`;
+SET FOREIGN_KEY_CHECKS = 1;
+
 START TRANSACTION;
 SET time_zone = "+00:00";
 
