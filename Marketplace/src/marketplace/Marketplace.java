@@ -8,7 +8,7 @@ package marketplace;
  *
  * @author reyna
  */
-public class Laundry {
+public class Marketplace {
 
     /**
      * @param args the command line arguments
